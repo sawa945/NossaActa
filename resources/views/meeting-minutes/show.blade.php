@@ -253,12 +253,14 @@
             <div class="card-body">
                 <div class="d-grid gap-2">
                     @if($meetingMinute->status === 'draft')
-                        <form action="{{ route('meeting-minutes.approve', $meetingMinute) }}" method="POST">
-                            @csrf
-                            <button type="submit" class="btn btn-success w-100">
-                                <i class="fas fa-check me-2"></i>Aprovar Acta
-                            </button>
-                        </form>
+                        @if(auth()->user() && auth()->user()->isApprover())
+                            <form action="{{ route('meeting-minutes.approve', $meetingMinute) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-check me-2"></i>Aprovar Acta
+                                </button>
+                            </form>
+                        @endif
                     @endif
                     
                     @if($meetingMinute->status === 'approved')

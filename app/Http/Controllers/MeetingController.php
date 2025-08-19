@@ -21,6 +21,8 @@ class MeetingController extends Controller
     public function __construct(MeetingMinuteGenerationService $generationService)
     {
         $this->generationService = $generationService;
+        $this->middleware(['auth']);
+        $this->middleware(['password.changed']);
     }
 
     /**

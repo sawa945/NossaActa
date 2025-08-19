@@ -21,6 +21,9 @@ class MeetingMinuteController extends Controller
     public function __construct(PDF $pdf)
     {
         $this->pdf = $pdf;
+        $this->middleware(['auth']);
+        $this->middleware(['password.changed'])->except(['viewPdf']);
+        $this->middleware(['approver'])->only(['approve']);
     }
     /**
      * Display a listing of the resource.
