@@ -12,18 +12,7 @@ trait UserHelper
      */
     protected function getCurrentUser(): User
     {
-        $user = Auth::user();
-        if (!$user) {
-            $user = User::first();
-            if (!$user) {
-                $user = User::create([
-                    'name' => 'Administrador',
-                    'email' => 'admin@example.com',
-                    'password' => bcrypt('password'),
-                ]);
-            }
-        }
-        return $user;
+        return Auth::user() ?? User::firstOrFail();
     }
 
     /**

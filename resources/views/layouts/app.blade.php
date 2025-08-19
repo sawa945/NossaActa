@@ -465,14 +465,45 @@
                             <i class="fas fa-file-alt me-1"></i>Actas
                         </a>
                     </li>
+                    @auth
+                        @if(auth()->user()->isSuperAdmin())
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.users.index') }}">
+                                    <i class="fas fa-users-cog me-1"></i>Usuários
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
                 
                 <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('meetings.create') }}">
-                            <i class="fas fa-plus me-1"></i>Nova Reunião
-                        </a>
-                    </li>
+                    @auth
+                        <li class="nav-item">
+                            <span class="nav-link">Olá, {{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('meetings.create') }}">
+                                <i class="fas fa-plus me-1"></i>Nova Reunião
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('password.change') }}">
+                                <i class="fas fa-key me-1"></i>Alterar Senha
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="nav-link btn btn-link p-0" style="color: white; text-decoration: none;">
+                                    <i class="fas fa-sign-out-alt me-1"></i>Sair
+                                </button>
+                            </form>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">Entrar</a>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>
